@@ -1,0 +1,33 @@
+### 3.3. Stack Tecnológica
+
+- **Linguagens de Programação**:
+  - TypeScript
+- **Frameworks e Bibliotecas**:
+  - React
+  - Node.js
+  - Express
+  - Sequelize
+  - Styled Components
+  - React Router
+  - React Hook Form
+  - React Query
+  - React Toastify
+  - React Icons
+  - React Select
+  - Yup
+  - Jest
+  - Cypress
+  - Docker
+  - PostgreSQL
+  - Docker
+  - Docker Compose
+- **Ferramentas de Desenvolvimento e Gestão de Projeto**:
+  - Git
+  - GitHub
+  - Github Actions
+  - Github Projects
+  - Github Wiki
+  - Cursor
+  - Docker
+  - Docker Compose
+  - MySQL
