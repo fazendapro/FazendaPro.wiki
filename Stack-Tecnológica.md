@@ -48,3 +48,7 @@ Descrição detalhada da proposta, incluindo requisitos de software, protocolos,
   - Docker
   - Docker Compose
   - MySQL
+
+### 3.4. Considerações de Segurança
+
+Análise de possíveis questões de segurança e como mitigá-las.
