@@ -1,3 +1,74 @@
+## 3.2. Considerações de Design
+
+### Visão Inicial da Arquitetura
+
+O projeto FazendaPro utiliza uma **arquitetura em camadas (3-tier)** que separa as responsabilidades em três níveis principais:
+
+1. **Handlers** - Camada de apresentação/API (recebe requisições HTTP)
+2. **Services** - Camada de lógica de negócio (aplica regras de negócio)
+3. **Repositories** - Camada de acesso a dados (operações com banco de dados)
+
+Esta arquitetura facilita a manutenção, testabilidade e escalabilidade do código, seguindo os princípios SOLID e separação de responsabilidades.
+
+**Fluxo de Dados:**
+```
+Request HTTP → Handler → Service → Repository → Database
+                ↓         ↓          ↓
+              Response ← Response ← Response
+```
+
+### Padrões de Arquitetura
+
+**Arquitetura em Camadas (3-Tier Architecture)**
+- Separação clara de responsabilidades entre camadas
+- Facilita manutenção e testabilidade
+- Permite evolução independente de cada camada
+
+**Padrão Factory**
+- Utilizado para criação centralizada de instâncias de repositories e services
+- Facilita injeção de dependências
+- Permite criação de mocks para testes
+
+**Padrão Repository**
+- Abstrai o acesso ao banco de dados
+- Permite trocar implementações sem afetar a lógica de negócio
+- Facilita testes unitários
+
+**Inversão de Dependência**
+- Services dependem de interfaces, não de implementações concretas
+- Repositories implementam interfaces definidas
+- Facilita criação de mocks e testes
+
+### Modelos C4
+
+#### Nível 1: Contexto
+O sistema FazendaPro é uma aplicação web que permite a gestão de fazendas leiteiras, conectando produtores rurais (usuários) com um sistema de gestão completo através de uma interface web.
+
+#### Nível 2: Contêineres
+- **Frontend (React)**: Interface do usuário responsiva, construída com React e TypeScript
+- **Backend API (Go)**: API RESTful que processa requisições e aplica regras de negócio
+- **Banco de Dados (PostgreSQL)**: Armazena todos os dados da aplicação
+- **Nginx**: Servidor web para servir o frontend em produção
+
+#### Nível 3: Componentes
+
+**Backend:**
+- **Handlers**: Recebem e processam requisições HTTP (`animal.go`, `auth.go`, `milk_collection.go`, etc.)
+- **Services**: Contêm a lógica de negócio (`animal_service.go`, `user_service.go`, etc.)
+- **Repositories**: Acessam o banco de dados (`animal_repository.go`, `user_repository.go`, etc.)
+- **Models**: Definem a estrutura de dados (GORM models)
+- **Middleware**: Funcionalidades transversais (autenticação, CORS)
+
+**Frontend:**
+- **Pages**: Componentes de página (Dashboard, AnimalTable, Login, etc.)
+- **Components**: Componentes reutilizáveis (Sidebar, Spinner, Forms, etc.)
+- **Contexts**: Gerenciamento de estado global (AuthContext, FarmContext, SaleContext)
+- **Hooks**: Lógica reutilizável (useFarm, useModal, useSale, etc.)
+- **Services**: Comunicação com a API (axios services)
+
+#### Nível 4: Código
+Detalhamento das classes, funções e estruturas de dados específicas implementadas em cada componente.
+
 ```mermaid
 classDiagram
     %% Diagrama de Contexto (C4 Nível 1)
