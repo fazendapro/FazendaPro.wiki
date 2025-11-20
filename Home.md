@@ -1,1 +1,1 @@
-[poster-gustavo.pdf](https://github.com/user-attachments/files/23663436/poster-gustavo.pdf)
+<img width="409" height="596" alt="image" src="https://github.com/user-attachments/assets/78c1ea84-cea2-45f9-a0e3-b739069a318b" />
