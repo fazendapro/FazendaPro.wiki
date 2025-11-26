@@ -1,0 +1,1 @@
+FazendaPro é um software de gestão de gado que auxilia o fazendeiro a ter o controle e o histórico sobre seus animais, produção de leite, reprodução, etc.
